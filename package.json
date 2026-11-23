@@ -1,0 +1,68 @@
+{
+  "name": "zotero-attachment-bridge",
+  "type": "module",
+  "version": "0.4.0",
+  "description": "本地盘点 Zotero 双设备附件并管理差异",
+  "config": {
+    "addonName": "Zotero 附件管家",
+    "addonID": "zotero-attachment-bridge@cmyhj.local",
+    "addonRef": "zoteroattachmentbridge",
+    "addonInstance": "ZoteroAttachmentBridge",
+    "prefsPrefix": "extensions.zotero.zoteroattachmentbridge"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cmyhj/zotero-attachment-bridge.git"
+  },
+  "author": "CMYHJ",
+  "bugs": {
+    "url": "https://github.com/cmyhj/zotero-attachment-bridge/issues"
+  },
+  "homepage": "https://github.com/cmyhj/zotero-attachment-bridge#readme",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "start": "zotero-plugin serve",
+    "build": "zotero-plugin build && tsc --noEmit",
+    "lint:check": "prettier --check . && eslint .",
+    "lint:fix": "prettier --write . && eslint . --fix",
+    "release": "zotero-plugin release",
+    "test": "zotero-plugin test",
+    "update-deps": "npm update --save"
+  },
+  "dependencies": {
+    "zotero-plugin-toolkit": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^26.6.6",
+    "@zotero-plugin/eslint-config": "^0.6.10",
+    "chai": "^6.3.0",
+    "eslint": "^10.15.0",
+    "mocha": "^12.0.3",
+    "prettier": "^3.10.1",
+    "typescript": "^7.0.2",
+    "zotero-plugin-scaffold": "^0.9.4",
+    "zotero-types": "^4.1.3"
+  },
+  "prettier": {
+    "printWidth": 80,
+    "tabWidth": 2,
+    "endOfLine": "lf",
+    "overrides": [
+      {
+        "files": [
+          "*.xhtml"
+        ],
+        "options": {
+          "htmlWhitespaceSensitivity": "css"
+        }
+      }
+    ]
+  },
+  "overrides": {
+    "typescript-eslint": {
+      "typescript": "6.0.3"
+    }
+  }
+}

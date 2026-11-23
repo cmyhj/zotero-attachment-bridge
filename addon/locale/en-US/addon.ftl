@@ -1,0 +1,9 @@
+startup-begin = Addon is loading
+startup-finish = Addon is ready
+prefs-title = Template
+prefs-table-title = Title
+prefs-table-detail = Detail
+tabpanel-lib-tab-label = Lib Tab
+tabpanel-reader-tab-label = Reader Tab
+main-no-local-inventory = No local inventory scanned yet
+main-no-remote-inventory = No remote inventory imported yet

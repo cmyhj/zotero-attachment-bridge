@@ -1,0 +1,136 @@
+#zab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  font-size: 0.9em;
+}
+
+#zab-status {
+  color: var(--fill-secondary);
+  line-height: 1.5;
+}
+
+.zab-status-line {
+  overflow-wrap: anywhere;
+}
+
+#zab-panel .zab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#zab-panel .zab-actions-secondary button {
+  font-size: 0.8em;
+  opacity: 0.85;
+}
+
+#zab-panel button {
+  padding: 3px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--fill-quinary, rgba(128, 128, 128, 0.4));
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.95em;
+}
+
+#zab-panel button:hover {
+  background: var(--fill-quinary, rgba(128, 128, 128, 0.15));
+}
+
+#zab-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+#zab-panel .zab-share {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+#zab-panel .zab-share input {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 6px;
+  border: 1px solid var(--fill-quinary, rgba(128, 128, 128, 0.4));
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+}
+
+#zab-panel .zab-filter {
+  font-size: 0.85em;
+  padding: 2px 8px;
+}
+
+#zab-panel .zab-filter.active {
+  border-color: var(--accent-blue, #2b7de9);
+  color: var(--accent-blue, #2b7de9);
+}
+
+#zab-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  max-height: 60vh;
+}
+
+.zab-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--fill-quinary, rgba(128, 128, 128, 0.2));
+}
+
+.zab-badge {
+  flex: 0 0 auto;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 0.8em;
+  line-height: 1.6;
+  white-space: nowrap;
+  border: 1px solid currentColor;
+  opacity: 0.9;
+}
+
+.zab-badge-local-only {
+  color: #b06f00;
+}
+
+.zab-badge-remote-only {
+  color: #2b7de9;
+}
+
+.zab-badge-both {
+  color: #23854a;
+}
+
+.zab-badge-unknown,
+.zab-badge-neither {
+  color: var(--fill-secondary);
+}
+
+.zab-row-body {
+  min-width: 0;
+}
+
+.zab-row-title {
+  overflow-wrap: anywhere;
+}
+
+.zab-row-meta {
+  color: var(--fill-secondary);
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+
+.zab-empty {
+  color: var(--fill-secondary);
+  padding: 6px 0;
+}
