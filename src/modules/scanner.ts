@@ -144,10 +144,12 @@ export async function scanLocalAttachments(options: {
   );
   const items = await Zotero.Items.getAsync(ids);
 
-  const attachments: AttachmentRecord[] = [];
-
-  for (let index = 0; index < items.length; index++) {
-    const item = items[index];
+  // Collect the candidates first. The scan below does real disk I/O (a stat for
+  // every attachment, plus the first MD5 of a large PDF can take seconds), so it
+  // needs an exact total to report against — and non-attachment items must not
+  // leave gaps in the counter.
+  const candidates: Zotero.Item[] = [];
+  for (const item of items) {
     if (!item || !item.isAttachment() || item.isNote()) {
       continue;
     }
@@ -156,6 +158,17 @@ export async function scanLocalAttachments(options: {
     if (!item.isStoredFileAttachment() && !item.isFileAttachment()) {
       continue;
     }
+    candidates.push(item);
+  }
+
+  const attachments: AttachmentRecord[] = [];
+  options.progress?.(0, candidates.length);
+
+  for (let index = 0; index < candidates.length; index++) {
+    const item = candidates[index];
+    // Report before the work as well as after: hashing a large file must not
+    // leave the window showing the previous item's number.
+    options.progress?.(index, candidates.length);
 
     const record = await localRecordFor(item);
     // Keep a marker for a registered attachment whose file is missing, so it
@@ -171,14 +184,13 @@ export async function scanLocalAttachments(options: {
         ),
     );
 
-    if ((index % 32 === 0 || index === items.length - 1) && options.progress) {
-      options.progress(index + 1, items.length);
+    options.progress?.(index + 1, candidates.length);
+    if ((index + 1) % 64 === 0) {
+      Zotero.debug(
+        `附件管家：扫描进度 ${index + 1}/${candidates.length}`,
+      );
     }
   }
-
-  // Always report a final tick, even for an empty library, so callers that own
-  // their own window never sit on "0/N" forever.
-  options.progress?.(items.length, items.length);
 
   attachments.sort((a, b) => a.key.localeCompare(b.key));
 

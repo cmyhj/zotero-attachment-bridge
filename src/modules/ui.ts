@@ -638,7 +638,7 @@ export async function runSync(): Promise<void> {
     progress.changeLine({ text: "扫描本机附件…", progress: 70 });
     // The scan is the slowest step, so mirror its per-item counter here instead
     // of showing a single static line.
-    await scanAndStore({
+    const snapshot = await scanAndStore({
       quiet: true,
       onProgress: (done, total) =>
         progress.changeLine({
@@ -651,7 +651,12 @@ export async function runSync(): Promise<void> {
     renderAllPanels();
 
     const { count } = await queueSummary();
+    const scanned = snapshot?.attachments.length ?? 0;
+    const present =
+      snapshot?.attachments.filter((a) => a.fileMode !== "unavailable").length ??
+      0;
     const parts = [
+      `扫描 ${scanned} 条（有文件 ${present}）`,
       `回应请求 ${answered.uploaded} 个`,
       answered.missing ? `本机也没有 ${answered.missing} 个` : "",
       count ? `队列仍有 ${count} 个` : "队列已空",

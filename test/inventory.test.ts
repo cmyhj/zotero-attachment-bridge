@@ -299,6 +299,51 @@ describe("attachment inventory", function () {
     assert.equal(done, total, "the last tick covers every attachment");
   });
 
+
+  it("counts only attachments and reports every one of them", async function () {
+    const api = () => (Zotero as any)[config.addonInstance].api;
+    const dir = PathUtils.join(
+      Zotero.getTempDirectory().path,
+      `zab-count-${Date.now()}`,
+    );
+    await IOUtils.makeDirectory(dir, { createAncestors: true });
+
+    const parent = new Zotero.Item("journalArticle");
+    parent.setField("title", `ZAB progress ${Date.now()}`);
+    await parent.saveTx();
+
+    const made: number[] = [];
+    for (let i = 0; i < 5; i++) {
+      const file = PathUtils.join(dir, `p${i}.pdf`);
+      await IOUtils.write(file, new Uint8Array(64 + i).fill(65 + i));
+      const attachment = (await Zotero.Attachments.importFromFile({
+        file,
+        parentItemID: parent.id,
+        libraryID: Zotero.Libraries.userLibraryID,
+      })) as Zotero.Item;
+      made.push(attachment.id);
+    }
+
+    const ticks: Array<[number, number]> = [];
+    const snapshot = await api().scanAndStore({
+      quiet: true,
+      onProgress: (done: number, total: number) => ticks.push([done, total]),
+    });
+
+    // The denominator must be the number of attachments, not every item in the
+    // library (parents and notes used to inflate it and leave gaps).
+    const totals = new Set(ticks.map(([, total]) => total));
+    assert.equal(totals.size, 1, "one stable total for the whole scan");
+    const total = [...totals][0];
+    assert.equal(total, snapshot.attachments.length);
+
+    // Every step must be reported, ending on the last item.
+    const doneValues = ticks.map(([done]) => done);
+    for (let expected = 0; expected <= total; expected++) {
+      assert.include(doneValues, expected, `missing tick for ${expected}`);
+    }
+  });
+
   it("rejects a malformed remote snapshot", async function () {
     assert.isNull(api().parseSnapshot("not json"));
     assert.isNull(api().parseSnapshot(JSON.stringify({ schema: 1 })));

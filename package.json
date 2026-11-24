@@ -1,7 +1,7 @@
 {
   "name": "zotero-attachment-bridge",
   "type": "module",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "本地盘点 Zotero 双设备附件并管理差异",
   "config": {
     "addonName": "Zotero 附件管家",
