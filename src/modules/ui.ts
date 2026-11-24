@@ -388,6 +388,8 @@ export async function publishOwnState(
  */
 export async function scanAndStore(options?: {
   quiet?: boolean;
+  /** Per-item progress for callers that own their own window. */
+  onProgress?: (done: number, total: number) => void;
 }): Promise<DeviceSnapshot | null> {
   const quiet = options?.quiet === true;
   const progress = quiet
@@ -410,6 +412,7 @@ export async function scanAndStore(options?: {
           text: `扫描本机附件 ${done}/${total}`,
           progress: Math.round((done / Math.max(total, 1)) * 100),
         });
+        options?.onProgress?.(done, total);
       },
     });
     const snapshot = stampSnapshot(scanned, "scan");
@@ -633,7 +636,16 @@ export async function runSync(): Promise<void> {
 
     // 3. Rescan, publish this device's state, pull the peer's, refresh tags.
     progress.changeLine({ text: "扫描本机附件…", progress: 70 });
-    await scanAndStore({ quiet: true });
+    // The scan is the slowest step, so mirror its per-item counter here instead
+    // of showing a single static line.
+    await scanAndStore({
+      quiet: true,
+      onProgress: (done, total) =>
+        progress.changeLine({
+          text: `扫描本机附件 ${done}/${total}`,
+          progress: 70 + Math.round((done / Math.max(total, 1)) * 25),
+        }),
+    });
     await refreshPeerOnStartup();
     await refreshQueueLine();
     renderAllPanels();

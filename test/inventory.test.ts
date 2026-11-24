@@ -286,6 +286,19 @@ describe("attachment inventory", function () {
     );
   });
 
+
+  it("reports scan progress to callers that own their own window", async function () {
+    const calls: Array<[number, number]> = [];
+    await api().scanAndStore({
+      quiet: true,
+      onProgress: (done: number, total: number) => calls.push([done, total]),
+    });
+
+    assert.isAtLeast(calls.length, 1, "the hook must fire at least once");
+    const [done, total] = calls[calls.length - 1];
+    assert.equal(done, total, "the last tick covers every attachment");
+  });
+
   it("rejects a malformed remote snapshot", async function () {
     assert.isNull(api().parseSnapshot("not json"));
     assert.isNull(api().parseSnapshot(JSON.stringify({ schema: 1 })));

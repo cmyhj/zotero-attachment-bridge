@@ -176,6 +176,10 @@ export async function scanLocalAttachments(options: {
     }
   }
 
+  // Always report a final tick, even for an empty library, so callers that own
+  // their own window never sit on "0/N" forever.
+  options.progress?.(items.length, items.length);
+
   attachments.sort((a, b) => a.key.localeCompare(b.key));
 
   return {
