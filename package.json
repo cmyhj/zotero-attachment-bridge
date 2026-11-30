@@ -35,7 +35,7 @@
   "devDependencies": {
     "@types/chai": "^5.2.3",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@zotero-plugin/eslint-config": "^0.6.10",
     "chai": "^6.3.0",
     "eslint": "^10.15.0",
